@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JR's Personal Webpage</title>
+
+    <link rel="stylesheet" href="gallerydesign.css">
+</head>
+
+<body>
+
+<nav class="navigation">
+
+		<a href="navigation.html" class="nav-button" onmouseenter="playHoverSound()"><img src="Images/cursor.gif">HOME</a>
+		<a href="pd.html" class="nav-button" onmouseenter="playHoverSound()"><img src="Images/cursor.gif">PERSONAL DETAILS</a>
+		<a href="portfolio.html" class="nav-button" onmouseenter="playHoverSound()"><img src="Images/cursor.gif">PORTFOLIO</a>
+		<div class="nav-dropdown">
+
+			<a href="gallery.html" class="nav-button" onmouseenter="playHoverSound()"><img src="Images/cursor.gif">GALLERY</a>
+
+			<div class="nav-dropdown-content">
+				<a href="gallery.html" onmouseenter="playHoverSound()"><img src="Images/cursor.gif">Images</a>
+				<a href="omori.html" onmouseenter="playHoverSound()"><img src="Images/cursor.gif">Videos</a>
+				<a href="games.html" onmouseenter="playHoverSound()"><img src="Images/cursor.gif">Special Dedication</a>
+			</div>
+
+		</div>
+		<a href="contact.html" class="nav-button" onmouseenter="playHoverSound()"><img src="Images/cursor.gif">CONTACT</a>
+
+	</nav>
+	<audio id="bgmusic" loop>
+		<source src="Audio/videoost.mp3" type="audio/mpeg">
+		</audio>
+		
+	<div class="music-button" onclick="toggleMusic()">
+		<img src="Images/cdtransparent.png" class="spin">
+	</div>
+	<br>
+	<br>
+
+
+    <!-- VIDEO GALLERY -->
+
+    <main class="video-container">
+
+        <h1 class="video-heading">MY VIDEO COLLECTION</h1>
+
+        <p class="video-subheading">
+            Games and Shows I enjoy
+        </p>
+
+
+        <div class="video-grid">
+
+            <!-- VIDEO 1 -->
+
+            <div class="video-card">
+
+                <video controls>
+                    <source src="Videos/chiikawa.mp4" type="video/mp4">
+              
+                </video>
+
+                <div class="video-caption">
+                    <h2>Chiikawa</h2>
+                    <p>Usagi.</p>
+                </div>
+
+            </div>
+
+
+            <!-- VIDEO 2 -->
+
+            <div class="video-card">
+
+                <video controls>
+                    <source src="Videos/omori.mp4" type="video/mp4">
+                    
+                </video>
+
+                <div class="video-caption">
+                    <h2>Final Duet</h2>
+                    <p>It's time for our Final Duet.</p>
+                </div>
+
+            </div>
+
+
+            <!-- VIDEO 3 -->
+
+            <div class="video-card">
+
+                <video controls>
+                    <source src="Videos/hsr.mp4" type="video/mp4">
+                    
+                </video>
+
+                <div class="video-caption">
+                    <h2>Kafka</h2>
+                    <p>I LOVE KAFKA.</p>
+                </div>
+
+            </div>
+
+
+            <!-- VIDEO 4 -->
+
+            <div class="video-card">
+
+                <video controls>
+                    <source src="Videos/forsaken.mp4" type="video/mp4">
+                    Your browser does not support this video.
+                </video>
+
+                <div class="video-caption">
+                    <h2>Forsaken: Double Trouble</h2>
+                    <p>I don't know whether to be scared or excited.</p>
+                </div>
+
+            </div>
+			
+			<img src="Images/herosprite.png" class="hero-sprite"
+					 onmouseenter="playTalkingSound()" title="Where are you going, OMORI? Let's go see MARI and BASIL! We can't let their picnic go to waste!">
+
+        </div>
+
+    </main>
+
+
+    <!-- BOTTOM NAVIGATION -->
+
+    <footer class="video-bottom-bar">
+
+        <a href="gallery.html" class="return-button">
+            RETURN TO PHOTO ALBUM
+        </a>
+
+    </footer>
+	
+<script>
+const music = document.getElementById("bgmusic"); 
+
+function toggleMusic() {
+
+	if (music.paused) {
+	music.play(); 
+	} else {
+	music.pause();
+	}
+}
+
+const hoverSound = new Audio("Audio/select.mp3");
+
+function playHoverSound() {
+    hoverSound.currentTime = 0;
+    hoverSound.play();
+}
+
+// =====================================
+// CHARACTER TALKING SOUND
+// =====================================
+
+const talkingSound = new Audio("Audio/talking.mp3");
+
+function playTalkingSound() {
+
+    talkingSound.currentTime = 0;
+
+    talkingSound.play().catch(function(error) {
+        console.log("Talking sound error:", error);
+    });
+
+}
+</script>
+
+</body>
+</html>

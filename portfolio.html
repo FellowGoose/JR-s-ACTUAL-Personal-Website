@@ -1,0 +1,398 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JR's Personal Webpage</title>
+
+    <link rel="stylesheet" href="portfoliodesign.css">
+	<link rel="icon" href="Images/mewo.gif">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div id="site-scale">
+
+<div class="game-screen">
+
+    <!-- NAVIGATION BAR -->
+
+    <nav class="navigation">
+
+        <a href="navigation.html" class="nav-button" onmouseenter="playHoverSound()">
+            <img src="Images/cursor.gif"> HOME
+        </a>
+
+        <a href="pd.html" class="nav-button" onmouseenter="playHoverSound()">
+            <img src="Images/cursor.gif"> PERSONAL DETAILS
+        </a>
+
+        <a href="portfolio.html" class="nav-button" onmouseenter="playHoverSound()">
+            <img src="Images/cursor.gif"> PORTFOLIO
+        </a>
+
+        <!-- DROPDOWN -->
+
+        <div class="nav-dropdown">
+
+            <a href="gallery.html" class="nav-button" onmouseenter="playHoverSound()">
+                <img src="Images/cursor.gif"> GALLERY
+            </a>
+
+            <div class="nav-dropdown-content">
+
+                <a href="gallery.html" onmouseenter="playHoverSound()">
+                    <img src="Images/cursor.gif"> Images
+                </a>
+
+                <a href="video.html" onmouseenter="playHoverSound()">
+                    <img src="Images/cursor.gif"> Videos
+                </a>
+
+                <a href="gallery.html#second" onmouseenter="playHoverSound()">
+                    <img src="Images/cursor.gif"> Special Dedication
+                </a>
+
+            </div>
+
+        </div>
+
+        <a href="contact.html" class="nav-button" onmouseenter="playHoverSound()">
+            <img src="Images/cursor.gif"> CONTACT
+        </a>
+
+    </nav>
+
+
+    <!-- BACKGROUND MUSIC -->
+
+    <audio id="bgmusic" loop>
+        <source src="Audio/portfolioost.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- MUSIC DISC -->
+
+    <div class="music-button" onclick="toggleMusic()">
+        <img src="Images/cdtransparent.png" class="spin">
+    </div>
+
+
+    <!-- ACHIEVEMENT PICTURES -->
+
+    <main class="achievement-stage">
+
+        <!-- TOP -->
+
+        <button class="achievement top"
+                onclick="openPopup(0)"
+                onmouseenter="playHoverSound()">
+
+            <img src="Images/Chess.png" alt="Achievement 1">
+
+        </button>
+
+
+        <!-- LEFT -->
+
+        <button class="achievement left"
+                onclick="openPopup(1)"
+                onmouseenter="playHoverSound()">
+
+            <img src="Images/bochime.png" alt="Achievement 2">
+
+        </button>
+
+
+        <!-- RIGHT -->
+
+        <button class="achievement right"
+                onclick="openPopup(2)"
+                onmouseenter="playHoverSound()">
+
+            <img src="Images/Scitech.png" alt="Achievement 3">
+
+        </button>
+
+
+        <!-- BOTTOM -->
+
+        <button class="achievement bottom"
+                onclick="openPopup(3)"
+                onmouseenter="playHoverSound()">
+
+            <img src="Images/Stemazing.png" alt="Achievement 4">
+
+        </button>
+
+
+        <!-- CENTER CHARACTER -->
+
+        <section class="center-content">
+
+            <img src="Images/Me.png"
+                 class="center-picture"
+                 alt="Portfolio character">
+
+            <h1>ACHIEVEMENTS</h1>
+
+            <p>
+                Things I joined, things I achieved.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- CHARACTER SPRITES -->
+
+    <img src="Images/kelsprite.png"
+         class="kel-sprite"
+         onmouseenter="playTalkingSound()"
+         alt="Basil sprite" title="Yo OMORI, look at what I found the other day! ... It's a pet rock... Isn't he awesome?">
+
+
+    <!-- ACHIEVEMENT POPUP -->
+
+    <div class="popup-overlay" id="popup">
+
+        <div class="popup-window">
+
+            <button class="close-button"
+                    onclick="closePopup()"
+                    aria-label="Close popup">
+                ×
+            </button>
+
+            <img src=""
+                 class="popup-image"
+                 id="popup-image"
+                 alt="Achievement photograph">
+
+            <h2 id="popup-title"></h2>
+
+            <p id="popup-caption"></p>
+
+        </div>
+
+    </div>
+
+
+    <!-- BOTTOM TEXT -->
+
+    <div class="bottom-text">
+        MY ACHIEVEMENTS 
+    </div>
+
+</div>
+</div>
+
+
+<script>
+
+/* =====================================
+   SITE SCALING
+===================================== */
+
+function resizeWebsite() {
+
+    const designWidth = 1366;
+    const designHeight = 768;
+
+    const scaleX = window.innerWidth / designWidth;
+    const scaleY = window.innerHeight / designHeight;
+
+    const scale = Math.min(scaleX, scaleY);
+
+    document.documentElement.style.setProperty("--scale", scale);
+
+}
+
+window.addEventListener("resize", resizeWebsite);
+
+resizeWebsite();
+
+
+/* =====================================
+   BACKGROUND MUSIC
+===================================== */
+
+const music = document.getElementById("bgmusic");
+
+const musicButton = document.querySelector(".music-button");
+
+function toggleMusic() {
+
+    if (music.paused) {
+
+        music.play().then(function() {
+
+            musicButton.classList.add("playing");
+
+        }).catch(function(error) {
+
+            console.log("Music error:", error);
+
+        });
+
+    } else {
+
+        music.pause();
+
+        musicButton.classList.remove("playing");
+
+    }
+
+}
+
+
+/* =====================================
+   HOVER SOUND
+===================================== */
+
+const hoverSound = new Audio("Audio/select.mp3");
+
+function playHoverSound() {
+
+    hoverSound.currentTime = 0;
+
+    hoverSound.play().catch(function(error) {
+
+        console.log("Hover sound error:", error);
+
+    });
+
+}
+
+
+/* =====================================
+   CHARACTER TALKING SOUND
+===================================== */
+
+const talkingSound = new Audio("Audio/talking.mp3");
+
+function playTalkingSound() {
+
+    talkingSound.currentTime = 0;
+
+    talkingSound.play().catch(function(error) {
+
+        console.log("Talking sound error:", error);
+
+    });
+
+}
+
+
+/* =====================================
+   ACHIEVEMENT INFORMATION
+===================================== */
+
+const achievements = [
+
+    {
+        image: "Images/Chess.png",
+        title: "CHESS 2024-2025",
+        caption: "Cluster Meet 1st Place 2024 and 3rd Place 2025"
+    },
+
+    {
+        image: "Images/bochime.png",
+        title: "COSPLAY COMPETITION",
+        caption: "I forgot the name"
+    },
+
+    {
+        image: "Images/Scitech.png",
+        title: "DSPC 2025",
+        caption: "Science and Technology Writing 1st Place"
+    },
+
+    {
+        image: "Images/Stemazing.png",
+        title: "STEMazing S.Y. 2025-2026",
+        caption: "Participation Award"
+    }
+
+];
+
+
+/* =====================================
+   OPEN POPUP
+===================================== */
+
+const popup = document.getElementById("popup");
+
+const popupImage = document.getElementById("popup-image");
+
+const popupTitle = document.getElementById("popup-title");
+
+const popupCaption = document.getElementById("popup-caption");
+
+
+function openPopup(index) {
+
+    const achievement = achievements[index];
+
+    if (!achievement) return;
+
+    popupImage.src = achievement.image;
+
+    popupTitle.textContent = achievement.title;
+
+    popupCaption.textContent = achievement.caption;
+
+    popup.classList.add("active");
+
+}
+
+
+/* =====================================
+   CLOSE POPUP
+===================================== */
+
+function closePopup() {
+
+    popup.classList.remove("active");
+
+}
+
+
+/* CLICK OUTSIDE POPUP TO CLOSE */
+
+popup.addEventListener("click", function(event) {
+
+    if (event.target === popup) {
+
+        closePopup();
+
+    }
+
+});
+
+
+/* =====================================
+   ESCAPE KEY
+===================================== */
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+
+        closePopup();
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

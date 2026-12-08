@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="icon" type="image/gif" href="Images/mewo.gif">
+
+    <title>Thank You for Visiting!</title>
+
+    <link rel="stylesheet" href="thankyoudesign.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div id="site-scale">
+
+    <main class="game-screen">
+
+        <!-- BACKGROUND MUSIC -->
+
+        <audio id="bgmusic" loop>
+            <source src="Audio/thankyouost.mp3" type="audio/mpeg">
+        </audio>
+
+
+        <!-- MUSIC CD -->
+
+        <div class="music-button" id="music-button"
+             onclick="startEnding()">
+
+            <img src="Images/cdtransparent.png" class="spin" alt="Music disc">
+
+            <p class="cd-instruction" id="cd-instruction">
+                CLICK TO BEGIN
+            </p>
+
+        </div>
+
+
+        <!-- FALLING IMAGE -->
+
+        <img src="Images/omorifalling.gif"
+             class="falling-image"
+             id="falling-image"
+             alt="Thank you">
+
+
+        <!-- THANK YOU MESSAGE -->
+
+        <div class="thankyou-message" id="thankyou-message">
+
+            THANK YOU FOR VISITING!
+
+        </div>
+
+
+    </main>
+
+</div>
+
+
+<script>
+
+/* =====================================
+   SITE SCALING
+===================================== */
+
+function resizeWebsite() {
+
+    const designWidth = 1366;
+    const designHeight = 768;
+
+    const scaleX = window.innerWidth / designWidth;
+    const scaleY = window.innerHeight / designHeight;
+
+    const scale = Math.min(scaleX, scaleY);
+
+    document.documentElement.style.setProperty("--scale", scale);
+
+}
+
+window.addEventListener("resize", resizeWebsite);
+
+resizeWebsite();
+
+
+/* =====================================
+   MUSIC AND ENDING SEQUENCE
+===================================== */
+
+const music = document.getElementById("bgmusic");
+
+const musicButton = document.getElementById("music-button");
+
+const fallingImage = document.getElementById("falling-image");
+
+const thankyouMessage = document.getElementById("thankyou-message");
+
+const cdInstruction = document.getElementById("cd-instruction");
+
+let endingStarted = false;
+
+
+function startEnding() {
+
+    // Prevent the sequence from starting more than once
+
+    if (endingStarted) return;
+
+    endingStarted = true;
+
+
+    // Start the music
+
+    music.play().then(function() {
+
+        musicButton.classList.add("playing");
+
+    }).catch(function(error) {
+
+        console.log("Music playback error:", error);
+
+    });
+
+
+    // Remove the instruction
+
+    cdInstruction.style.opacity = "0";
+
+
+    // Start the CD animation
+
+    musicButton.classList.add("activated");
+
+
+    // Make the image fall
+
+    fallingImage.classList.add("fall");
+
+
+    // Wait until the image finishes falling
+
+    fallingImage.addEventListener("animationend", function() {
+
+        // Reveal the thank-you message
+
+        thankyouMessage.classList.add("show");
+
+    }, { once: true });
+
+}
+
+</script>
+
+</body>
+</html>

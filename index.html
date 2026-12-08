@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+
+<title>JR's Personal Webpage</title>
+
+<head>
+	<link rel="stylesheet" href="design.css">
+	<link rel="icon" type="image/gif" href="Images/mewo.gif">
+	
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+<div id="site-scale">
+	<div class="music-button" onclick="toggleMusic()" title="Click CDs to play music">
+		<img src="Images/cdtransparent.png" class="spin">
+	</div>
+	
+	<audio id="bgmusic" loop>
+			<source src="Audio/whitespaceost.mp3" type="audio/mpeg">
+			</audio>
+
+	<div class="container">
+
+		<footer>
+		<div class="textbox">
+			<h1>WELCOME TO JR'S PERSONAL WEBPAGE</h1>
+			<h5 class="zoom"><a href="navigation.html" onmouseenter="playHoverSound()">Press to ENTER Headspace</a></h5>
+		</div>
+		</footer>
+			
+		<img src="Images/redhands.png" class="top-image zoom" onmouseenter="playHandSound()" title="An unallowed burden has been placed upon you. you have the power to change the future. what will you do, DREAMER? what will you do?">
+		<img src="Images/redhands.png" class="bottom-image zoom" onmouseenter="playHandSound()" title="Welcome to White Space. You’ve been living here for as long as you can remember.">
+		<img src="Images/redhands.png" class="another-image zoom" onmouseenter="playHandSound()" title="Waiting for something to happen? Press ENTER to continue.">
+		
+	</div>
+	
+</div>
+
+<script>
+function resizeWebsite() {
+
+    const designWidth = 1366;
+    const designHeight = 768;
+
+    const scaleX = window.innerWidth / designWidth;
+    const scaleY = window.innerHeight / designHeight;
+
+    const scale = Math.min(scaleX, scaleY);
+
+    document.documentElement.style.setProperty("--scale", scale);
+}
+
+window.addEventListener("resize", resizeWebsite);
+
+resizeWebsite();
+
+const music = document.getElementById("bgmusic"); 
+
+function toggleMusic() {
+
+	if (music.paused) {
+	music.play(); 
+	} else {
+	music.pause();
+	}
+}
+
+const handSound = new Audio("Audio/hoverredhands.mp3");
+
+function playHandSound() {
+    handSound.currentTime = 0;
+    handSound.play();
+}
+
+const hoverSound = new Audio("Audio/select.mp3");
+
+function playHoverSound() {
+    hoverSound.currentTime = 0;
+    hoverSound.play();
+}
+
+</script>
+		
+</body>
+
+</html>

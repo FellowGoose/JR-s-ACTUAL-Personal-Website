@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+
+<title>JR's Personal Webpage</title>
+
+<head>
+<link rel="stylesheet" href="navigationdesign.css">
+	<link rel="icon" type="image/gif" href="Images/mewo.gif">
+	
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+<div id="site-scale">
+
+	<audio id="bgmusic" loop>
+		<source src="Audio/headspaceost.mp3" type="audio/mpeg">
+		</audio>
+		
+	<div class="music-button" onclick="toggleMusic()">
+		<img src="Images/cdtransparent.png" class="spin">
+	</div>
+
+	<nav class="navigation">
+
+		<a href="navigation.html" class="nav-button" onmouseenter="playHoverSound()"><img src="Images/cursor.gif">HOME</a>
+		<a href="pd.html" class="nav-button" onmouseenter="playHoverSound()"><img src="Images/cursor.gif">PERSONAL DETAILS</a>
+		<a href="portfolio.html" class="nav-button" onmouseenter="playHoverSound()"><img src="Images/cursor.gif">PORTFOLIO</a>
+		<div class="nav-dropdown">
+
+			<a href="gallery.html" class="nav-button" onmouseenter="playHoverSound()"><img src="Images/cursor.gif">GALLERY</a>
+
+			<div class="nav-dropdown-content">
+				<a href="gallery.html" onmouseenter="playHoverSound()"><img src="Images/cursor.gif">Images</a>
+				<a href="video.html" onmouseenter="playHoverSound()"><img src="Images/cursor.gif">Videos</a>
+				<a href="games.html" onmouseenter="playHoverSound()"><img src="Images/cursor.gif">Special Dedication</a>
+			</div>
+
+		</div>
+		<a href="contact.html" class="nav-button" onmouseenter="playHoverSound()"><img src="Images/cursor.gif">CONTACT</a>
+
+	</nav>
+
+	<h1><b>Welcome to Headspace!</b></h1>
+	
+	<img src="Images/runningsproutmole.gif" class="running-image" title="Hey! Let go of me!!">
+
+	<div class="container">
+		<div class="textbox">
+		<nav>
+			<ul>
+				<li><a href="pd.html" class="navigation-text" onmouseenter="playHoverSound()">Personal Details</a></li>
+				<li><a href="portfolio.html" class="navigation-text" onmouseenter="playHoverSound()">Portfolio</a></li>
+				<li><a href="gallery.html" class="navigation-text" onmouseenter="playHoverSound()">Gallery</a></li>
+				<li><a href="contact.html" class="navigation-text" onmouseenter="playHoverSound()">Contact</a></li>
+			</ul>
+		</nav>
+		</div>
+	</div>
+</div>
+
+<script>
+function resizeWebsite() {
+
+    const designWidth = 1366;
+    const designHeight = 768;
+
+    const scaleX = window.innerWidth / designWidth;
+    const scaleY = window.innerHeight / designHeight;
+
+    const scale = Math.min(scaleX, scaleY);
+
+    document.documentElement.style.setProperty("--scale", scale);
+}
+
+window.addEventListener("resize", resizeWebsite);
+
+resizeWebsite();
+
+const music = document.getElementById("bgmusic"); 
+
+function toggleMusic() {
+
+	if (music.paused) {
+	music.play(); 
+	} else {
+	music.pause();
+	}
+}
+
+const hoverSound = new Audio("Audio/select.mp3");
+
+function playHoverSound() {
+    hoverSound.currentTime = 0;
+    hoverSound.play();
+}
+</script>
+
+</body>
+</html>

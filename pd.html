@@ -1,0 +1,496 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JR's Personal Webpage</title>
+
+    <link rel="stylesheet" href="pddesign.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div id="site-scale">
+
+<div class="game-screen">
+
+    <!-- NAVIGATION BAR -->
+
+    <nav class="navigation">
+
+        <a href="navigation.html" class="nav-button" onmouseenter="playHoverSound()">
+            <img src="Images/cursor.gif"> HOME
+        </a>
+
+        <a href="pd.html" class="nav-button" onmouseenter="playHoverSound()">
+            <img src="Images/cursor.gif"> PERSONAL DETAILS
+        </a>
+
+        <a href="portfolio.html" class="nav-button" onmouseenter="playHoverSound()">
+            <img src="Images/cursor.gif"> PORTFOLIO
+        </a>
+
+        <!-- GALLERY DROPDOWN -->
+
+        <div class="nav-dropdown">
+
+            <a href="gallery.html" class="nav-button" onmouseenter="playHoverSound()">
+                <img src="Images/cursor.gif"> GALLERY
+            </a>
+
+            <div class="nav-dropdown-content">
+
+                <a href="gallery.html" onmouseenter="playHoverSound()">
+                    <img src="Images/cursor.gif"> Images
+                </a>
+
+                <a href="video.html" onmouseenter="playHoverSound()">
+                    <img src="Images/cursor.gif"> Videos
+                </a>
+
+                <a href="gallery.html#second" onmouseenter="playHoverSound()">
+                    <img src="Images/cursor.gif"> Special Dedication
+                </a>
+
+            </div>
+
+        </div>
+
+        <a href="contact.html" class="nav-button" onmouseenter="playHoverSound()">
+            <img src="Images/cursor.gif"> CONTACT
+        </a>
+
+    </nav>
+
+
+    <!-- BACKGROUND MUSIC -->
+
+    <audio id="bgmusic" loop>
+        <source src="Audio/pdost.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- MUSIC CD -->
+
+    <div class="music-button" onclick="toggleMusic()">
+        <img src="Images/cdtransparent.png" class="spin" alt="Music disc">
+    </div>
+
+
+    <!-- ABOUT ME CONTENT -->
+
+    <main class="about-stage">
+
+        <!-- LEFT CHARACTER IMAGE -->
+
+        <div class="character-panel">
+
+            <img src="Images/Me.png"
+                 class="character-image"
+                 alt="About me character">
+
+        </div>
+
+
+        <!-- RIGHT INFORMATION PANEL -->
+
+        <section class="information-panel">
+
+            <!-- CURRENT SECTION TITLE -->
+
+            <div class="section-heading" id="section-heading">
+                WHO
+            </div>
+
+
+            <!-- SECTION CONTENT -->
+
+            <div class="section-content" id="section-content">
+
+                <h2>WHO AM I?</h2>
+
+                <p>
+                    Hello! I'm Jasmine Ruby B. Nable.
+                    A student from Don Bosco High School
+					Paranaque from section 10-DIAMOND.
+					I like sleeping.
+                </p>
+
+                <p>
+                    This page is a little collection
+                    of things that describe who I am.
+                </p>
+
+            </div>
+
+
+            <!-- SECTION SELECTOR -->
+
+            <div class="section-menu">
+
+                <button class="section-option active"
+                        onclick="showSection(0)"
+                        onmouseenter="playHoverSound()">
+
+                    <span class="pointer">▶</span>
+                    WHO
+
+                </button>
+
+
+                <button class="section-option"
+                        onclick="showSection(1)"
+                        onmouseenter="playHoverSound()">
+
+                    <span class="pointer"></span>
+                    HOBBIES
+
+                </button>
+
+
+                <button class="section-option"
+                        onclick="showSection(2)"
+                        onmouseenter="playHoverSound()">
+
+                    <span class="pointer"></span>
+                    FAVORITE GAMES
+
+                </button>
+
+
+                <button class="section-option"
+                        onclick="showSection(3)"
+                        onmouseenter="playHoverSound()">
+
+                    <span class="pointer"></span>
+                    MUSIC TASTE
+
+                </button>
+
+
+                <button class="section-option"
+                        onclick="showSection(4)"
+                        onmouseenter="playHoverSound()">
+
+                    <span class="pointer"></span>
+                    FAVORITE FOODS AND DRINKS
+
+                </button>
+
+
+                <button class="section-option"
+                        onclick="showSection(5)"
+                        onmouseenter="playHoverSound()">
+
+                    <span class="pointer"></span>
+                    FAVORITE SUBJECT
+
+                </button>
+
+
+                <button class="section-option"
+                        onclick="showSection(6)"
+                        onmouseenter="playHoverSound()">
+
+                    <span class="pointer"></span>
+                    AMBITION
+
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ONE CHARACTER SPRITE -->
+
+    <img src="Images/omorisprite.png"
+         class="omori-sprite"
+         alt="omo sprite">
+
+
+</div>
+</div>
+
+
+<script>
+
+/* =====================================
+   SITE SCALING
+===================================== */
+
+function resizeWebsite() {
+
+    const designWidth = 1366;
+    const designHeight = 768;
+
+    const scaleX = window.innerWidth / designWidth;
+    const scaleY = window.innerHeight / designHeight;
+
+    const scale = Math.min(scaleX, scaleY);
+
+    document.documentElement.style.setProperty("--scale", scale);
+
+}
+
+window.addEventListener("resize", resizeWebsite);
+
+resizeWebsite();
+
+
+/* =====================================
+   BACKGROUND MUSIC
+===================================== */
+
+const music = document.getElementById("bgmusic");
+
+const musicButton = document.querySelector(".music-button");
+
+function toggleMusic() {
+
+    if (music.paused) {
+
+        music.play().then(function() {
+
+            musicButton.classList.add("playing");
+
+        }).catch(function(error) {
+
+            console.log("Music error:", error);
+
+        });
+
+    } else {
+
+        music.pause();
+
+        musicButton.classList.remove("playing");
+
+    }
+
+}
+
+
+/* =====================================
+   HOVER SOUND
+===================================== */
+
+const hoverSound = new Audio("Audio/select.mp3");
+
+function playHoverSound() {
+
+    hoverSound.currentTime = 0;
+
+    hoverSound.play().catch(function(error) {
+
+        console.log("Hover sound error:", error);
+
+    });
+
+}
+
+
+/* =====================================
+   ABOUT ME SECTIONS
+===================================== */
+
+const sectionData = [
+
+    {
+        title: "WHO",
+        content: `
+            <h2>WHO AM I?</h2>
+
+            <p>
+                Hello! I'm Jasmine Ruby B. Nable.
+                    A student from Don Bosco High School
+					Paranaque from section 10-DIAMOND.
+					I like sleeping.
+            </p>
+
+            <p>
+                This page is a little collection
+                of things that describe who I am.
+            </p>
+        `
+    },
+
+    {
+        title: "HOBBIES",
+        content: `
+            <h2>WHAT DO I ENJOY?</h2>
+
+            <p>
+                Some of my hobbies include:
+            </p>
+
+            <ul>
+                <li>Playing the piano</li>
+                <li>Playing video games</li>
+                <li>Reading stories</li>
+                <li>Sleeping</li>
+                <li>Studying interesting SciMath topics</li>
+            </ul>
+        `
+    },
+
+    {
+        title: "FAVORITE GAMES",
+        content: `
+            <h2>GAMES I ENJOY</h2>
+
+            <p>
+                Some of my favorite games are:
+            </p>
+
+            <ul>
+                <li>Forsaken</li>
+                <li>MLBB</li>
+                <li>OMORI</li>
+                <li>Persona Series</li>
+            </ul>
+
+            <p>
+                I enjoy games with memorable characters,
+                interesting stories, and unique worlds.
+            </p>
+        `
+    },
+
+    {
+        title: "MUSIC TASTE",
+        content: `
+            <h2>WHAT DO I LISTEN TO?</h2>
+
+            <p>
+                I enjoy listening to different genres
+                depending on my mood. Here are some artists I like.
+            </p>
+
+            <ul>
+                <li> Sabrina Carpenter </li>
+                <li>natori</li>
+                <li>Will Wood</li>
+                <li>The Vanished People</li>
+            </ul>
+        `
+    },
+
+    {
+        title: "FAVORITE FOODS AND DRINKS",
+        content: `
+            <h2>FOOD AND DRINKS</h2>
+
+            <p>
+                Some of my favorite foods and drinks:
+            </p>
+
+            <ul>
+                <li>T-Bone Steak</li>
+                <li>Fried Chicken</li>
+                <li>Mango Desserts or Drinks</li>
+                <li>Cookies and Cream Popsicles</li>
+            </ul>
+        `
+    },
+
+    {
+        title: "FAVORITE SUBJECT",
+        content: `
+            <h2>WHAT DO I LIKE STUDYING?</h2>
+
+            <p>
+                My favorite subjects are:
+            </p>
+
+            <ol>
+                <li>Mathematics</li>
+                <li>Science</li>
+                <li>English</li>
+            </ol>
+
+            <p>
+                I enjoy subjects that challenge me
+                to think critically and solve problems.
+            </p>
+        `
+    },
+
+    {
+        title: "AMBITION",
+        content: `
+            <h2>WHAT DO I WANT TO BECOME?</h2>
+
+            <p>
+                My ambition is to become a CPA
+				Lawyer, fulfilling my grandfather's
+				dream of having a child (or in this case
+				grandchild that has a title) and also 
+				continuing my family's legacy in accountancy.
+            </p>
+
+            <p>
+                I want to pursue Accountancy,
+                become a CPA, and eventually
+                explore a career in law.
+            </p>
+
+            <p>
+                I hope to build a future that
+                allows me to grow, learn, and
+                achieve my goals.
+            </p>
+        `
+    }
+
+];
+
+
+/* =====================================
+   DISPLAY SELECTED SECTION
+===================================== */
+
+function showSection(index) {
+
+    const heading = document.getElementById("section-heading");
+
+    const content = document.getElementById("section-content");
+
+    const options = document.querySelectorAll(".section-option");
+
+    if (!sectionData[index]) return;
+
+    heading.textContent = sectionData[index].title;
+
+    content.innerHTML = sectionData[index].content;
+
+    options.forEach(function(option, i) {
+
+        option.classList.remove("active");
+
+        option.querySelector(".pointer").textContent = "";
+
+        if (i === index) {
+
+            option.classList.add("active");
+
+            option.querySelector(".pointer").textContent = "▶";
+
+        }
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>

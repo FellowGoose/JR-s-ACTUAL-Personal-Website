@@ -1,0 +1,410 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JR's Personal Webpage</title>
+
+    <link rel="stylesheet" href="gallerydesign.css">
+</head>
+
+<body>
+	<nav class="navigation">
+
+		<a href="navigation.html" class="nav-button" onmouseenter="playHoverSound()"><img src="Images/cursor.gif">HOME</a>
+		<a href="pd.html" class="nav-button" onmouseenter="playHoverSound()"><img src="Images/cursor.gif">PERSONAL DETAILS</a>
+		<a href="portfolio.html" class="nav-button" onmouseenter="playHoverSound()"><img src="Images/cursor.gif">PORTFOLIO</a>
+		<div class="nav-dropdown">
+
+			<a href="gallery.html" class="nav-button" onmouseenter="playHoverSound()"><img src="Images/cursor.gif">GALLERY</a>
+
+			<div class="nav-dropdown-content">
+
+			<a href="#first" onclick="showPage(0)" onmouseenter="playHoverSound()">
+				<img src="Images/cursor.gif">Images
+			</a>
+
+			<a href="video.html" onmouseenter="playHoverSound()">
+				<img src="Images/cursor.gif">Videos
+			</a>
+
+			<a href="#second" onclick="showPage(1)" onmouseenter="playHoverSound()">
+				<img src="Images/cursor.gif">Special Dedication
+			</a>
+
+			</div>
+
+		</div>
+		<a href="contact.html" class="nav-button" onmouseenter="playHoverSound()"><img src="Images/cursor.gif">CONTACT</a>
+
+	</nav>
+	
+	<audio id="bgmusic" loop>
+		<source src="Audio/galleryost.mp3" type="audio/mpeg">
+		</audio>
+		
+	<div class="music-button" onclick="toggleMusic()">
+		<img src="Images/cdtransparent.png" class="spin">
+	</div>
+	
+<br>
+<br>
+    <!-- MAIN GALLERY -->
+    <main class="gallery-container">
+
+        <!-- PREVIOUS BUTTON -->
+        <button class="page-button previous" onclick="changePage(-1)">
+            Q
+            <span>◀</span>
+        </button>
+
+
+        <!-- PHOTO ALBUM -->
+        <div class="album">
+
+            <!-- FIRST SPREAD -->
+            <div class="spread active" id="first">
+
+                <section class="album-page">
+
+                    <h2>Friends</h2>
+
+                    <div class="memory">
+                        <img src="Images/Cosplay.png" alt="My best friend and I in cosplay.">
+                        <p>4/20/2026 - Bea and I went out to the mall in cosplay. We stopped by 7/11 on the way home and talked about food that we disliked.</p>
+                    </div>
+
+                    <div class="memory">
+                        <img src="Images/feet.png" alt="A picture of shoes together.">
+                        <p>2/19/2026 - Cyruz, Sab, and I finally got back and hung out as a trio late at night. It has been a while since our last time together.</p>
+                    </div>
+
+                    <div class="memory">
+                        <img src="Images/friends.png" alt="A group of friends holding their certificates up high.">
+                        <p>2/12/2026 - Congratulations to us as the school ends. I'm glad I was able to spend the rest of my school year with them.</p>
+                    </div>
+
+                </section>
+
+
+                <section class="album-page">
+
+					<h2>Being Me</h2>
+
+                    <div class="memory">
+                        <img src="Images/Me.png" alt="Just me.">
+                        <p>8/29/2026 - A picture of me at McDonalds taken by Sab.</p>
+                    </div>
+
+                    <div class="memory">
+                        <img src="Images/Mathmonth.png" alt="Math month competition">
+                        <p>1/28/2026 - Math month quiz bee during Grade 9. We barely got anything right and still managed to get first place. It was fun.</p>
+                    </div>
+
+                    <div class="memory">
+                        <img src="Images/Stemazingpractice.png" alt="training">
+                        <p>1/29/2026 - Training for the upcoming STEMazing. I always enjoyed joining competitions even though I didn't know what I was signing up for.</p>
+                    </div>
+
+                </section>
+				
+				<img src="Images/basilsprite.png" class="basil-sprite"
+					 onmouseenter="playTalkingSound()" title="I just finished planting some little sprouts and wanted to show everyone. Come on! They're really cute!">
+
+
+            </div>
+
+
+            <!-- SECOND SPREAD -->
+            <div class="spread" id="second">
+
+                <section class="album-page">
+
+                    <h2>A SPECIAL DEDICATION</h2>
+
+                    <div class="memory">
+                        <img src="Images/grade8.png" alt="grade8">
+                        <p>10/14/2024 - In grade 8 when I met you, I'd never thought we'd become this close.</p>
+                    </div>
+
+                    <div class="memory">
+                        <img src="Images/Pcfot.png" alt="Girl holding certificate">
+                        <p>10/12/2026 - You're always amazing in anything you do. I knew you'd win that one.</p>
+                    </div>
+
+                    <div class="memory">
+                        <img src="Images/shetrynalookcute.png">
+						<p>10/24/2026 - Happy Anniversary! How did this picture get in my gallery?</p>
+                    </div>
+
+                </section>
+
+
+                <section class="album-page">
+
+                    <h2>TO MY BELOVED.</h2>
+
+                    <div class="memory">
+                        <img src="Images/Swimming.png">
+                        <p>11/3/2026 - How do you swim?</p>
+                    </div>
+
+                    <div class="memory">
+                        <img src="Images/Tongue.png" >
+                        <p>10/19/2026 - How did this get here?</p>
+                    </div>
+
+                    <div class="memory">
+                        <img src="Images/teachersday.jpg">
+                        <p>Happy teacher's day! You were a wonderful math teacher.</p>
+                    </div>
+					
+					<img src="Images/aubreysprite.png" class="aubrey-sprite"
+					 onmouseenter="playTalkingSound()" title="Hi OMORI! We were hoping that you'd come by soon. Wanna play cards with us? We were just about to start another game!">
+
+                </section>
+
+            </div>
+
+        </div>
+
+
+        <!-- NEXT BUTTON -->
+        <button class="page-button next" onclick="changePage(1)">
+            W
+            <span>▶</span>
+        </button>
+
+    </main>
+	
+	<!-- FULLSCREEN IMAGE VIEWER -->
+
+	<div class="lightbox" id="lightbox">
+
+		<button class="close-lightbox" onclick="closeLightbox()">
+			&times;
+		</button>
+
+		<img id="lightbox-image" src="" alt="Enlarged photo">
+
+		<p id="lightbox-caption"></p>
+
+	</div>
+
+<!-- END OF FULLSCREEN IMAGE VIEWER -->
+
+    <!-- BOTTOM PAGE INDICATOR -->
+    <footer class="bottom-bar">
+        <span id="page-number">PAGE 1 / 2</span>
+
+        <div class="page-dots">
+            <span class="dot active-dot"></span>
+            <span class="dot"></span>
+        </div>
+
+        <a href="video.html" class="return-button">WATCH VIDEOS</a>
+    </footer>
+
+ <script>
+// =====================================
+// PAGE TURNING
+// =====================================
+
+let currentPage = 0;
+
+const spreads = document.querySelectorAll(".spread");
+const dots = document.querySelectorAll(".dot");
+
+function changePage(direction) {
+
+    spreads[currentPage].classList.remove("active");
+
+    if (dots[currentPage]) {
+        dots[currentPage].classList.remove("active-dot");
+    }
+
+    currentPage += direction;
+
+    // Loop to first page
+    if (currentPage >= spreads.length) {
+        currentPage = 0;
+    }
+
+    // Loop to last page
+    if (currentPage < 0) {
+        currentPage = spreads.length - 1;
+    }
+
+    spreads[currentPage].classList.add("active");
+
+    if (dots[currentPage]) {
+        dots[currentPage].classList.add("active-dot");
+    }
+
+    document.getElementById("page-number").textContent =
+        "PAGE " + (currentPage + 1) + " / " + spreads.length;
+}
+
+
+// =====================================
+// DROPDOWN PAGE NAVIGATION
+// =====================================
+
+function goToPage(pageId) {
+
+    const targetPage = document.getElementById(pageId);
+
+    if (!targetPage) return;
+
+    const targetIndex = Array.from(spreads).indexOf(targetPage);
+
+    if (targetIndex === -1) return;
+
+    spreads[currentPage].classList.remove("active");
+
+    if (dots[currentPage]) {
+        dots[currentPage].classList.remove("active-dot");
+    }
+
+    currentPage = targetIndex;
+
+    spreads[currentPage].classList.add("active");
+
+    if (dots[currentPage]) {
+        dots[currentPage].classList.add("active-dot");
+    }
+
+    document.getElementById("page-number").textContent =
+        "PAGE " + (currentPage + 1) + " / " + spreads.length;
+}
+
+
+// =====================================
+// FULLSCREEN IMAGE VIEWER
+// =====================================
+
+const lightbox = document.getElementById("lightbox");
+const lightboxImage = document.getElementById("lightbox-image");
+const lightboxCaption = document.getElementById("lightbox-caption");
+
+const galleryImages = document.querySelectorAll(".memory img");
+
+galleryImages.forEach(function(image) {
+
+    image.addEventListener("click", function() {
+
+        lightbox.style.display = "flex";
+
+        lightboxImage.src = this.src;
+
+        lightboxCaption.textContent =
+            this.nextElementSibling.textContent;
+
+    });
+
+});
+
+function closeLightbox() {
+
+    lightbox.style.display = "none";
+    lightboxImage.src = "";
+
+}
+
+lightbox.addEventListener("click", function(event) {
+
+    if (event.target === lightbox) {
+        closeLightbox();
+    }
+
+});
+
+
+// =====================================
+// KEYBOARD CONTROLS
+// =====================================
+
+document.addEventListener("keydown", function(event) {
+
+    if (lightbox.style.display === "flex") {
+
+        if (event.key === "Escape") {
+            closeLightbox();
+        }
+
+        return;
+    }
+
+    if (event.key === "ArrowRight" || event.key.toLowerCase() === "w") {
+        changePage(1);
+    }
+
+    if (event.key === "ArrowLeft" || event.key.toLowerCase() === "q") {
+        changePage(-1);
+    }
+
+});
+
+
+// =====================================
+// BACKGROUND MUSIC
+// =====================================
+
+const music = document.getElementById("bgmusic");
+
+function toggleMusic() {
+
+    if (music.paused) {
+
+        music.play().catch(function(error) {
+            console.log("Music error:", error);
+        });
+
+    } else {
+
+        music.pause();
+
+    }
+
+}
+
+
+// =====================================
+// HOVER SOUND
+// =====================================
+
+const hoverSound = new Audio("Audio/select.mp3");
+
+function playHoverSound() {
+
+    hoverSound.currentTime = 0;
+
+    hoverSound.play().catch(function(error) {
+        console.log("Hover sound error:", error);
+    });
+
+}
+
+
+// =====================================
+// CHARACTER TALKING SOUND
+// =====================================
+
+const talkingSound = new Audio("Audio/talking.mp3");
+
+function playTalkingSound() {
+
+    talkingSound.currentTime = 0;
+
+    talkingSound.play().catch(function(error) {
+        console.log("Talking sound error:", error);
+    });
+
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,600 @@
+
+/* =====================================
+   SITE SCALING
+===================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: black;
+}
+
+#site-scale {
+    width: 1366px;
+    height: 768px;
+
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%) scale(var(--scale, 1));
+
+    transform-origin: center center;
+
+    overflow: hidden;
+}
+
+
+/* =====================================
+   GENERAL PAGE
+===================================== */
+
+body {
+    color: white;
+    font-family: "Press Start 2P", monospace;
+}
+
+.game-screen {
+    position: relative;
+
+    width: 1366px;
+    height: 768px;
+
+    background-image:
+        linear-gradient(
+            rgba(20, 0, 50, 0.35),
+            rgba(20, 0, 50, 0.35)
+        ),
+        url("Images/Headspacee.png");
+
+    background-size: cover;
+    background-position: center;
+
+    overflow: hidden;
+}
+
+
+/* PURPLE OVERLAY */
+
+.game-screen::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: rgba(28, 0, 65, 0.25);
+
+    backdrop-filter: blur(2px);
+
+    pointer-events: none;
+
+    z-index: 0;
+}
+
+
+/* NAVIGATION */
+
+.navigation {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    display: flex;
+    gap: 10px;
+
+    padding: 10px;
+    box-sizing: border-box;
+
+    z-index: 1000;
+}
+
+.nav-button {
+    width: 200px;
+    height: 70px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: black;
+    color: white;
+
+    border: 2px solid white;
+    text-decoration: none;
+
+    font-family: "Comic Sans MS", Arial;
+    text-align: center;
+    font-size: 20px;
+
+    box-sizing: border-box;
+}
+
+.nav-button img {
+	width: 60px;
+	object-fit: contain;
+	display: none;
+}
+
+.nav-button:hover img {
+    display: inline;
+}
+
+.navigation-text:hover {
+	color: red;
+}
+/* END OF NAVIGATION */
+
+/* GALLERY DROPDOWN */
+
+.nav-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.nav-dropdown-content {
+    display: none;
+    position: absolute;
+
+    top: 100%;
+    left: 0;
+
+    margin-top: 5px;
+
+    min-width: 140px;
+    background-color: black;
+    border: 2px solid white;
+
+    z-index: 1001;
+}
+
+.nav-dropdown-content a {
+    display: block;
+    padding: 12px;
+
+    color: white;
+    text-decoration: none;
+    font-family: "Comic Sans MS", Arial;
+    text-align: center;
+}
+
+.nav-dropdown-content img {
+	display: none;
+	object-fit: contain;
+	width: 40px;
+}
+
+.nav-dropdown-content a:hover img {
+    display: inline;
+}
+
+.nav-dropdown:hover .nav-dropdown-content {
+    display: block;
+}
+
+.nav-dropdown-content a {
+    cursor: url("Images/cursor.gif"), auto;
+}
+
+/* END OF NAVIGATION DROPDOWN */
+
+
+/* =====================================
+   MUSIC DISC
+===================================== */
+
+img {
+	max-width: none;
+}
+
+.music-button {
+    position: absolute;
+    bottom: 45px;
+    right: 50px;
+	top: auto;
+    width: 100px;
+    height: 100px;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.music-button img {
+    position: static;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+	pointer-events: none;
+}
+
+.music-button {
+    transition: transform 0.6s ease;
+}
+
+.music-button:hover {
+    transform: scale(2);
+}
+
+
+/* CD SPIN */
+
+.spin {
+    animation: spin 4s linear infinite;
+    animation-play-state: paused;
+}
+
+.music-button.playing .spin {
+    animation-play-state: running;
+}
+
+@keyframes spin {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+
+/* =====================================
+   ACHIEVEMENT LAYOUT
+===================================== */
+
+.achievement-stage {
+    position: absolute;
+
+    top: 80px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 850px;
+    height: 650px;
+
+    z-index: 2;
+}
+
+
+/* CENTER CHARACTER */
+
+.center-content {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 270px;
+
+    text-align: center;
+
+    pointer-events: none;
+}
+
+.center-picture {
+    width: 160px;
+    height: 160px;
+
+    object-fit: cover;
+
+    background: black;
+
+    border: 5px solid white;
+    outline: 3px solid black;
+
+    image-rendering: pixelated;
+
+    display: block;
+
+    margin: 0 auto 20px;
+}
+
+.center-content h1 {
+    font-size: 18px;
+    line-height: 1.8;
+
+    margin: 0 0 12px;
+
+    text-shadow: 3px 3px black;
+}
+
+.center-content p {
+    font-family: Arial, sans-serif;
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    margin: 0;
+
+    text-shadow: 2px 2px black;
+}
+
+
+/* =====================================
+   FOUR ACHIEVEMENT PICTURES
+===================================== */
+
+.achievement {
+    position: absolute;
+
+    width: 145px;
+    height: 145px;
+
+    padding: 0;
+
+    background: black;
+
+    border: 5px solid white;
+    outline: 3px solid black;
+
+    cursor: pointer;
+
+    transition: transform 0.2s, filter 0.2s;
+}
+
+.achievement img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+
+    image-rendering: pixelated;
+}
+
+
+/* HOVER EFFECT */
+
+.achievement:hover {
+    filter: brightness(1.3);
+
+    z-index: 5;
+}
+
+
+/* TOP */
+
+.achievement.top {
+    top: 2%;
+    left: 50%;
+
+    transform: translateX(-50%);
+}
+
+.achievement.top:hover {
+    transform: translateX(-50%) scale(1.12);
+}
+
+
+/* LEFT */
+
+.achievement.left {
+    left: 2%;
+    top: 50%;
+
+    transform: translateY(-50%);
+}
+
+.achievement.left:hover {
+    transform: translateY(-50%) scale(1.12);
+}
+
+
+/* RIGHT */
+
+.achievement.right {
+    right: 2%;
+    top: 50%;
+
+    transform: translateY(-50%);
+}
+
+.achievement.right:hover {
+    transform: translateY(-50%) scale(1.12);
+}
+
+
+/* BOTTOM */
+
+.achievement.bottom {
+    bottom: 2%;
+    left: 50%;
+
+    transform: translateX(-50%);
+}
+
+.achievement.bottom:hover {
+    transform: translateX(-50%) scale(1.12);
+}
+
+
+/* =====================================
+   CHARACTER SPRITES
+===================================== */
+
+.kel-sprite {
+    position: absolute;
+
+    bottom: 15px;
+
+    width: 125px;
+    height: auto;
+
+    object-fit: contain;
+
+    image-rendering: pixelated;
+
+    z-index: 10;
+
+    cursor: pointer;
+
+    transition: transform 0.2s;
+}
+
+.kel-sprite {
+    left: 55px;
+}
+
+.kel-sprite:hover {
+    transform: translateY(-10px) scale(1.08);
+}
+
+
+/* =====================================
+   POPUP OVERLAY
+===================================== */
+
+.popup-overlay {
+    display: none;
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 200;
+
+    background: rgba(0, 0, 0, 0.85);
+
+    align-items: center;
+    justify-content: center;
+}
+
+.popup-overlay.active {
+    display: flex;
+}
+
+
+/* POPUP WINDOW */
+
+.popup-window {
+    position: relative;
+
+    width: 650px;
+    max-height: 650px;
+
+    padding: 25px;
+
+    background: #090909;
+
+    border: 5px solid white;
+    outline: 4px solid #555;
+
+    box-shadow: 0 0 0 8px black;
+
+    text-align: center;
+
+    animation: popupAppear 0.25s ease;
+}
+
+
+/* POPUP ANIMATION */
+
+@keyframes popupAppear {
+
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+
+/* POPUP IMAGE */
+
+.popup-image {
+    display: block;
+
+    width: 100%;
+    max-height: 350px;
+
+    object-fit: contain;
+
+    margin: 0 auto 20px;
+
+    image-rendering: pixelated;
+}
+
+
+/* POPUP TEXT */
+
+.popup-window h2 {
+    font-size: 17px;
+    line-height: 1.8;
+
+    margin: 10px 0 15px;
+}
+
+.popup-window p {
+    font-family: Arial, sans-serif;
+
+    font-size: 16px;
+    line-height: 1.7;
+
+    margin: 0;
+}
+
+
+/* CLOSE BUTTON */
+
+.close-button {
+    position: absolute;
+
+    top: -20px;
+    right: -20px;
+
+    width: 42px;
+    height: 42px;
+
+    border: 3px solid white;
+    outline: 3px solid black;
+
+    background: #171717;
+    color: white;
+
+    font-size: 23px;
+
+    cursor: pointer;
+}
+
+.close-button:hover {
+    background: #652d85;
+}
+
+
+/* =====================================
+   BOTTOM TEXT
+===================================== */
+
+.bottom-text {
+    position: absolute;
+
+    bottom: 15px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    font-size: 9px;
+
+    color: white;
+
+    text-shadow: 2px 2px black;
+
+    z-index: 5;
+}

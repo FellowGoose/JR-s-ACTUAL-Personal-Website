@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+
+<title>JR's Personal Webpage</title>
+
+<head>
+<link rel="stylesheet" href="contactdesign.css">
+	<link rel="icon" type="image/gif" href="Images/mewo.gif">
+	
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+<div id="site-scale">
+
+	<audio id="bgmusic" loop>
+		<source src="Audio/contactost.mp3" type="audio/mpeg">
+		</audio>
+		
+	<div class="music-button" onclick="toggleMusic()">
+		<img src="Images/cdtransparent.png" class="spin">
+	</div>
+
+	<nav class="navigation">
+
+		<a href="navigation.html" class="nav-button" onmouseenter="playHoverSound()"><img src="Images/cursor.gif">HOME</a>
+		<a href="pd.html" class="nav-button" onmouseenter="playHoverSound()"><img src="Images/cursor.gif">PERSONAL DETAILS</a>
+		<a href="portfolio.html" class="nav-button" onmouseenter="playHoverSound()"><img src="Images/cursor.gif">PORTFOLIO</a>
+		<div class="nav-dropdown">
+
+			<a href="gallery.html" class="nav-button" onmouseenter="playHoverSound()"><img src="Images/cursor.gif">GALLERY</a>
+
+			<div class="nav-dropdown-content">
+				<a href="gallery.html" onmouseenter="playHoverSound()"><img src="Images/cursor.gif">Images</a>
+				<a href="video.html" onmouseenter="playHoverSound()"><img src="Images/cursor.gif">Videos</a>
+				<a href="games.html" onmouseenter="playHoverSound()"><img src="Images/cursor.gif">Special Dedication</a>
+			</div>
+
+		</div>
+		<a href="contact.html" class="nav-button" onmouseenter="playHoverSound()"><img src="Images/cursor.gif">CONTACT</a>
+
+	</nav>
+
+	<table>
+		<tr>
+			<th>Information</th>
+			<th>Details</th>
+		</tr>
+		<tr>
+			<td>Name</td>
+			<td>Jasmine Ruby B. Nable</td>
+		</tr>
+		<tr>
+			<td>Grade Level</td>
+			<td>10</td>
+		</tr>
+		<tr>
+			<td>Section</td>
+			<td>Diamond</td>
+		</tr>
+		<tr>
+			<td>Address</td>
+			<td>Palm Grove Windmill B Unit 207, Japan St., Brgy. Don Bosco, Paranaque City</td>
+		</tr>
+		<tr>
+			<td>Contact Number</td>
+			<td>+63 915 462 5047</td>
+		</tr>
+		<tr>
+			<td>Favorite Subject</td>
+			<td>Math</td>
+		</tr>
+		<tr>
+			<td>Motto in Life</td>
+			<td>"Take Small Steps"</td>
+		</tr>
+	</table>
+	
+	<div class="mari-walks">
+		<img src="Images/marisprite.png" title="Hi, OMORI! Cliff-faced as usual, I see. You should totally smile more! I've always liked your smile." onmouseenter="playTalkingSound()">
+	</div>
+	
+	<a href="thankyou.html" class="end-button" onmouseenter="playBlackspaceSound()"><img src="Images/cursor.gif">Enter Blackspace</a>
+	
+</div>
+
+<script>
+	function resizeWebsite() {
+
+		const designWidth = 1366;
+		const designHeight = 768;
+
+		const scaleX = window.innerWidth / designWidth;
+		const scaleY = window.innerHeight / designHeight;
+
+		const scale = Math.min(scaleX, scaleY);
+
+		document.documentElement.style.setProperty("--scale", scale);
+	}
+
+	window.addEventListener("resize", resizeWebsite);
+
+	resizeWebsite();
+
+	const music = document.getElementById("bgmusic"); 
+
+	function toggleMusic() {
+
+		if (music.paused) {
+		music.play(); 
+		} else {
+		music.pause();
+		}
+	}
+
+	const hoverSound = new Audio("Audio/select.mp3");
+
+	function playHoverSound() {
+		hoverSound.currentTime = 0;
+		hoverSound.play();
+	}
+	
+	const blackspaceSound = new Audio("Audio/blackspacesfx.mp3");
+
+	function playBlackspaceSound() {
+		blackspaceSound.currentTime = 0;
+		blackspaceSound.play();
+	}
+	
+	const talkingSound = new Audio("Audio/talking.mp3");
+
+	function playTalkingSound() {
+		talkingSound.currentTime = 0;
+		talkingSound.play();
+	}
+</script>
+
+</body>
+</html>
